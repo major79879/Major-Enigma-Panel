@@ -73,6 +73,9 @@ wget -O /tmp/install-skybluestore.sh https://updates.skyblue1.us/e2/install-skyb
 ## === # Arabic Savior - Fairbird # = # تحسين دعم اللغة العربية وإصلاح مشاكل الخطوط والترجمة # === ##
 wget https://raw.githubusercontent.com/fairbird/ArabicSavior/main/installer.sh -O - | /bin/sh
 
+## === # Arabic Savior - Nohamed Nasser # = # تحسين دعم اللغة العربية وإصلاح مشاكل الخطوط والترجمة # === ##
+wget -qO - https://raw.githubusercontent.com/popking159/ArabicSavior/refs/heads/main/myinstaller.sh -O - | /bin/sh
+
 ## === # Crash Log Viewer - Belfagor # = # أداة عرض و إظهار أخطاء النظام # === ##
 wget -q --no-check-certificate https://raw.githubusercontent.com/Belfagor2005/CrashlogViewer/main/installer.sh -O - | /bin/bash
 
