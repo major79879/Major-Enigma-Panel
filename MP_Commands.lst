@@ -9,13 +9,70 @@ opkg upgrade
 ## === # Update And Upgrade - Enigma2 Community # = # تحديث القوائم وترقية النظام معاً في أمر واحد # === ##
 opkg update && opkg upgrade
 
+## === # Requests - Enigma2 Community # = # مكتبة انيجما مهمة جدا للاتصال بالإنترنت والشبكات ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-requests
+
+## === # URLLIB3 - Enigma2 Community # = # مكتبة انيجما مهمة جدا للاتصال بالإنترنت والشبكات ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-urllib3
+
+## === # CERTIFI - Enigma2 Community # = # مكتبة انيجما مهمة جدا لشهادات الأمان ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-certifi
+
+## === # Twisted Web - Enigma2 Community # = # مكتبة انيجما مهمة جدا للاتصال بالإنترنت والشبكات ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-twisted-web
+
 ## === # WGET - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
 opkg update && opkg install wget
 
-## === # CURL - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
+## === # CURL - Enigma2 Community # = # مكتبة انيجما مهمة جدا لجلب الملفات والاسكربتات ولتشغيل الاضافات بطريقة سليمة # === ##
 opkg update && opkg install curl
 
-## === # Astra SM - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
+## === # Beautiful Soup 4 - Enigma2 Community # = # مكتبة انيجما مهمة جدا لمعالجة البيانات والملفات ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-beautifulsoup4
+
+## === # LXML - Enigma2 Community # = # كتبة انيجما مهمة جدا لمعالجة البيانات والملفات ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-lxml
+
+## === # SIMPLE JSON - Enigma2 Community # = # مكتبة انيجما مهمة جدا لمعالجة البيانات والملفات ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-simplejson
+
+## === # SQLITE 3 - Enigma2 Community # = # مكتبة انيجما مهمة جدا لقواعد البيانات ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-sqlite3
+
+## === # Pycryptodome - Enigma2 Community # = # مكتبة انيجما مهمة جدا للتشفير والحماية ولتشغيل إيموهات الشيرنج وملفات التشفير بطريقة سليمة # === ##
+opkg update && opkg install python3-pycryptodome
+
+## === # Cryptography - Enigma2 Community # = # مكتبة انيجما مهمة جدا للتشفير والحماية ولتشغيل إيموهات الشيرنج وملفات التشفير بطريقة سليمة # === ##
+opkg update && opkg install python3-cryptography
+
+## === # Pyopenssl - Enigma2 Community # = # مكتبة انيجما مهمة جدا للتشفير والحماية ولتشغيل إيموهات الشيرنج وملفات التشفير بطريقة سليمة # === ##
+opkg update && opkg install python3-pyopenssl
+
+## === # PILLOW - Enigma2 Community # = # مكتبة انيجما مهمة جدا للصور والوسائط والخطوط وللسكينات وعرض البوسترات ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-pillow
+
+## === # SIX - Enigma2 Community # = # مكتبة انيجما مهمة جدا للتوافق بين إصدارات بايثون ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-six
+
+## === # CHARDET - Enigma2 Community # = # مكتبة انيجما مهمة جدا للتعرف على ترميز النصوص واللغة العربية ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-chardet
+
+## === # YT DLP - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل روابط اليوتيوب والبث المباشر ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install python3-yt-dlp
+
+## === # Service App - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الفيديو والصوت ولتشغيل القنوات والإستريم ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install enigma2-plugin-systemplugins-serviceapp
+
+## === # Exteplayer 3 - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الفيديو والصوت ولتشغيل القنوات والإستريم ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install exteplayer3
+
+## === # FFMPEG - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الفيديو والصوت ولتشغيل القنوات والإستريم ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install ffmpeg
+
+## === # Gstreamer 1.0 - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الفيديو والصوت ولتشغيل القنوات والإستريم ولتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install gstreamer1.0-plugins-good
+
+## === # ASTRA SM - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
 opkg update && opkg install astra-sm
 
 ## === # Alsa Utlis Aplay - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
@@ -23,9 +80,6 @@ opkg update && opkg install alsa-utils-aplay
 
 ## === # Soft CSA- Enigma2 Community # = # إداة التشغيل الاحدث لفنوات استريم ريلاي # === ##
 opkg install oscam-master
-
-## === # Many Enigma2 Players - Enigma2 Community # = # إضافة مكتبات مشغلات الصوت والصورة لتعمل الاضافات بطريقة سليمة # === ##
-opkg install --force-reinstall enigma2-plugin-systemplugins-serviceapp exteplayer3 ffmpeg gstplayer
 
 ## === # E2I Player Deps - Enigma2 Community # = # إضافة المكتبات اللازمة لتشغيل الاضافة بطريقة سليمة # === ##
 opkg install enigma2-plugin-extensions-e2iplayer-deps
