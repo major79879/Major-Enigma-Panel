@@ -282,7 +282,7 @@ wget -q --no-check-certificate https://gitlab.com/hmeng80/addons/-/raw/main/metr
 ## === # Foot On Sat - Fairbird # = # أداة لإظهار نتائج وقنوات المباريات # === #
 wget https://raw.githubusercontent.com/fairbird/FootOnsat/main/Download/install.sh -O - | /bin/sh
 
-## === # Football Events - Ahmed Romeh # = # أداة لإظهار نتائج وقنوات المباريات # === #
+## === # Football Events - Shagi Shokran # = # أداة لإظهار نتائج وقنوات المباريات # === #
 wget -qO- "https://events.r108.me/api/install.php?t=79ccdfdd64293a02245def1c0be1ff66" | sh
 
 ## === # Server Coloring - Islam Salama # = # لإضافة لون لقنواتك المفتوحة بالسيرفر الخاص بك # === #
