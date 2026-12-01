@@ -9,6 +9,9 @@ opkg update && opkg install curl
 ## === # Astra SM - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
 opkg update && opkg install astra-sm
 
+## === # Soft CSA- Enigma2 Community # = # إداة التشغيل الاحدث لفنوات استريم ريلاي # === ##
+opkg install oscam-master
+
 ## === # Many Enigma2 Players - Enigma2 Community # = # إضافة مكتبات مشغلات الصوت والصورة لتعمل الاضافات بطريقة سليمة # === ##
 opkg install --force-reinstall enigma2-plugin-systemplugins-serviceapp exteplayer3 ffmpeg gstplayer
 
@@ -48,7 +51,7 @@ opkg update >/dev/null 2>&1 && opkg install wget curl ca-certificates >/dev/null
 wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh
 
 ## === # Emil Store - Emil Nabil # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
-wget https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/EmilPanelPro/emilpanelpro.sh -O - | /bin/sh
+wget --no-check-certificate -O - https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/EmilPanelPro/emilpanelpro.sh | /bin/sh
 
 ## === # Enigma Play - Ahmad Arjan # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
 wget -qO- https://raw.githubusercontent.com/Ahmadarjan1/EnigmaPlay-Repo/main/install.sh | sh
@@ -81,6 +84,9 @@ wget -O /tmp/cacheflush-pro.ipk "https://github.com/ismailelkhooly/Ismail-/raw/m
 
 ## === # Raed Quick Signal - Fairbird # = # أداة إظهار الإشارة على القنوات # === ## 
 wget https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/installer.sh -O - | /bin/sh
+
+## === # Toolk It - Ahmed Romeh # = # أداة لاخذ نسخة من اضافاتك وارجاعها عند الحاجة مع قارئ كراشات وحذف الاضافة المسببة للكراش # === ## 
+opkg install https://raw.githubusercontent.com/online4tech/claude-ipk/main/releases/toolkit/enigma2-plugin-extensions-online4techtoolkit_1.3.1_all.ipk
 
 ## === # Time Shift Delay -  Mosad Pro # = # أداة إظهار التايم شيفت داخل صوت القناة # === ## 
 wget -qO - http://dreambox4u.com/mosadpro/scripts/timeshift-delay.sh | sh
