@@ -106,6 +106,9 @@ wget https://raw.githubusercontent.com/fairbird/backupflash/main/installer.sh -O
 ## === # New Virtual Keyboard - Fairbird # = # أداة كيبوورد متطورة # === ## 
 wget https://raw.githubusercontent.com/fairbird/NewVirtualKeyBoard/main/installer.sh -O - | /bin/sh
 
+## === # Neo Boot - Ibrahem Hamdan # = # أداة للتنقل بين الصور المختلفة # === ##
+wget -O /tmp/neoboot.ipk "https://raw.githubusercontent.com/xximhxx/Neoboot/main/NeoBoot-Ibrahem-Hamdan.ipk" && opkg install /tmp/neoboot.ipk
+
 ## ============================= +++ SoftCam +++ ============================ ##
 
 ## === # Update SoftCam Keys - John Kamel # = # تحديث ملف شفرات السوفتكام # === ##
@@ -152,7 +155,7 @@ wget -qO- https://raw.githubusercontent.com/K3bOra/UltraAudio/main/install.sh | 
 ## === # IP Audio Plus - Ahmed Arjan # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
 wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ahmadarjan1/IPAudioPlus-Releases/refs/heads/main/installer.sh -O - | /bin/bash
 
-## === # Alkuds Ipaudio - Ibrahim Hamdy # = # أداة تشغيل الصوتيات والأي بي تي في # === #
+## === # Alkuds Ipaudio - Ibrahim Hamdan # = # أداة تشغيل الصوتيات والأي بي تي في # === #
 wget -qO- https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Player/main/installer.sh | sh
 
 ## === # My Hits - Mohamed Nasser # = # أداة تحميل وتشغيل الأغاني # === ##
