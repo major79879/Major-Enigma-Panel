@@ -9,6 +9,9 @@ opkg update && opkg install curl
 ## === # Astra SM - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
 opkg update && opkg install astra-sm
 
+## === # Alsa Utlis Aplay - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
+opkg update && opkg install alsa-utils-aplay
+
 ## === # Soft CSA- Enigma2 Community # = # إداة التشغيل الاحدث لفنوات استريم ريلاي # === ##
 opkg install oscam-master
 
