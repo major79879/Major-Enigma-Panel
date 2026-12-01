@@ -1,5 +1,14 @@
 ## ================================= +++ Libraries +++ ================================= ##
 
+## === # Update - Enigma2 Community # = # تحديث قوائم الحزم # === ##
+opkg update
+
+## === # Upgrade - Enigma2 Community # = # ترقية النظام والحزم المثبتة إلى آخر إصدار # === ##
+opkg upgrade
+
+## === # Update And Upgrade - Enigma2 Community # = # تحديث القوائم وترقية النظام معاً في أمر واحد # === ##
+opkg update && opkg upgrade
+
 ## === # WGET - Enigma2 Community # = # مكتبة انيجما مهمة جدا لتشغيل الاضافات بطريقة سليمة # === ##
 opkg update && opkg install wget
 
