@@ -210,6 +210,9 @@ wget -q --no-check-certificate http://dreambox4u.com/dreamarabia/Satelliweb_e2/i
 ## === # Pom Biss - Shreef # = # أداة للبحث عن الفيدات وإظهار وإدخال شفراتها # === ##
 cd /tmp && wget https://raw.githubusercontent.com/Shr776/PomBiss/main/installer.sh && sh inst
 
+## === # Live Feed - Biko 73 # = # أداة للبحث عن الفيدات وإظهار وإدخال شفراتها # === ##
+wget -q "--no-check-certificate" [https://raw.githubusercontent.com/biko-73/Live_Feed/main/installer.sh](https://raw.githubusercontent.com/biko-73/Live_Feed/main/installer.sh) -O - | /bin/sh
+
 ## ============================== +++ Audio +++ ============================== ##
 
 ## === # IP Audio Pro - Zakaria Khadiri # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
@@ -226,6 +229,9 @@ wget -qO- https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Pl
 
 ## === # My Hits - Mohamed Nasser # = # أداة تحميل وتشغيل الأغاني # === ##
 wget -qO - https://raw.githubusercontent.com/popking159/myhits/refs/heads/main/myinstaller.sh | /bin/sh
+
+## === # Audio Sync - Mizouh 1984 # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
+wget -q "--no-check-certificate" [https://raw.githubusercontent.com/mizouh1984/AudioSync/main/installer.sh](https://raw.githubusercontent.com/mizouh1984/AudioSync/main/installer.sh) -O - | /bin/sh
 
 ## ============================== +++ Subtitle +++ ============================ ##
 
