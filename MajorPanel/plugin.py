@@ -52,6 +52,7 @@ from Tools.Notifications import AddNotification
 from twisted.internet.threads import deferToThread
 
 from .lstparser import parse_commands
+from . import remote_api
 from .plugin_features import (MAX_PLUGIN_IMAGE_BYTES, added_plugin_keys,
                               square_frame_png, frame_png, is_newer_version, normalize_plugin_image_map,
                               plugin_key, plugin_names_by_key, validate_plugin_png)
@@ -109,7 +110,7 @@ AUTORAM_MODES = ("off", "low", "30min")
 AUTORAM_LABELS = {"off": "Off", "low": "When low", "30min": "Every 30 min"}
 DEFAULT_SETTINGS = {"view": "list", "theme": "blue_fire", "anim": False, "mainmenu": True, "splash": True,
                     "autoupdate": True, "notifications": True, "updatecheck": True, "backupdir": "", "updatealert": True,
-                    "pkgrefresh": True, "autoram": "off"}
+                    "pkgrefresh": True, "autoram": "off", "remote": False}
 # ============================================================================
 
 # ---- مصدر واحد لتعريف الثيمات (يُستخدم في plugin.py وفي توليد الصور) ----
@@ -605,13 +606,16 @@ def load_settings():
     _state["pkgrefresh"] = bool(data.get("pkgrefresh", DEFAULT_SETTINGS["pkgrefresh"]))
     mode = data.get("autoram", "off")
     _state["autoram"] = mode if mode in AUTORAM_MODES else "off"
+    _state["remote"] = bool(data.get("remote", DEFAULT_SETTINGS["remote"]))
     bdir = data.get("backupdir", "")
     _state["backupdir"] = bdir if isinstance(bdir, str) and bdir.startswith("/") else ""
     return _state
 
 
 def save_settings(theme, anim=False, mainmenu=True, splash=True, view="list", autoupdate=True, notifications=True,
-                  updatecheck=None, backupdir=None, updatealert=None, pkgrefresh=None, autoram=None):
+                  updatecheck=None, backupdir=None, updatealert=None, pkgrefresh=None, autoram=None, remote=None):
+    if remote is None:
+        remote = _state.get("remote", False)
     if autoram is None:
         autoram = _state.get("autoram", "off")
     if autoram not in AUTORAM_MODES:
@@ -629,10 +633,12 @@ def save_settings(theme, anim=False, mainmenu=True, splash=True, view="list", au
             json.dump({"view": view, "theme": theme, "anim": bool(anim), "mainmenu": bool(mainmenu), "splash": bool(splash),
                        "autoupdate": bool(autoupdate), "notifications": bool(notifications),
                        "updatecheck": bool(updatecheck), "backupdir": backupdir or "",
-                       "updatealert": bool(updatealert), "pkgrefresh": bool(pkgrefresh), "autoram": autoram}, f)
+                       "updatealert": bool(updatealert), "pkgrefresh": bool(pkgrefresh), "autoram": autoram,
+                       "remote": bool(remote)}, f)
         _state["updatealert"] = bool(updatealert)
         _state["pkgrefresh"] = bool(pkgrefresh)
         _state["autoram"] = autoram
+        _state["remote"] = bool(remote)
         _state["notifications"] = bool(notifications)
         _state["updatecheck"] = bool(updatecheck)
         _state["backupdir"] = backupdir or ""
@@ -3822,11 +3828,14 @@ def notification_autostart(reason, **kwargs):
         load_settings()
         configure_notification_monitor()
         configure_ram_monitor()
+        _remote["session"] = kwargs.get("session")
+        configure_remote_server()
     else:
         if _notification_timer:
             _notification_timer.stop()
         if _ram_timer:
             _ram_timer.stop()
+        stop_remote_server()
 
 
 def update_item():
@@ -4469,9 +4478,9 @@ class GridPanel(PanelBase):
 
 # --------------------------------- شاشة الإعدادات -----------------------------
 SETTINGS_ROWS = ("view", "style", "color", "anim", "splash", "autoupdate", "updatecheck", "updatealert", "pkgrefresh",
-                 "autoram", "notifications", "mainmenu",
+                 "autoram", "remote", "pair", "notifications", "mainmenu",
                  "backupdir", "backup", "restore", "ram", "update")
-ACTION_ROWS = ("backup", "restore", "ram", "update")
+ACTION_ROWS = ("backup", "restore", "ram", "pair", "update")
 
 
 def settings_sel_attr(w, h):
@@ -4536,6 +4545,7 @@ class SettingsScreen(Screen):
         self.updatealert = st["updatealert"]
         self.pkgrefresh = st["pkgrefresh"]
         self.autoram = st["autoram"]
+        self.remote = st["remote"]
         self.backupdir = st["backupdir"] or backup_locations()[0][0]
         self.orig = self.orig + (self.updatecheck,)
         cur = st["theme"] if st["theme"] in THEMES else MODERN_ORDER[0]
@@ -4555,6 +4565,7 @@ class SettingsScreen(Screen):
                                u"Plugin Update Alerts: shows a message on screen (panel closed) when plugins have updates.\n"
                                u"Package Updates (opkg): refreshes the package lists once a day to detect updated packages.\n"
                                u"Auto Free RAM: releases cache/unused memory in the background, even with the panel closed.\n"
+                               u"Mobile App Access: lets the Android app control this panel (local network only, signed requests).\n"
                                u"Backup: saves settings, favorites and install records to the chosen location.\n"
                                u"Notifications: every 6 hours (needs Background Notifications).  Save: apply.")
         self["key_red"] = Label(u"إلغاء | Cancel")
@@ -4585,6 +4596,8 @@ class SettingsScreen(Screen):
             ("Plugin Update Alerts", "On" if self.updatealert else "Off", True),
             ("Package Updates (opkg)", "On" if self.pkgrefresh else "Off", True),
             ("Auto Free RAM", AUTORAM_LABELS[self.autoram], True),
+            ("Mobile App Access", "On" if self.remote else "Off", True),
+            ("Pair Mobile App", u"Open  \u25b6", True),
             ("Background Notifications", "On" if self.notifications else "Off", True),
             ("Main Menu", "Show" if self.mainmenu else "Hide", True),
             ("Backup Location", backup_label(self.backupdir), True),
@@ -4653,6 +4666,8 @@ class SettingsScreen(Screen):
             self.updatealert = not self.updatealert
         elif row == "pkgrefresh":
             self.pkgrefresh = not self.pkgrefresh
+        elif row == "remote":
+            self.remote = not self.remote
         elif row == "autoram":
             self.autoram = AUTORAM_MODES[(AUTORAM_MODES.index(self.autoram) + step) % len(AUTORAM_MODES)]
         elif row == "notifications":
@@ -4691,6 +4706,13 @@ class SettingsScreen(Screen):
             self.askRestore()
         elif row == "ram":
             self.session.open(RamScreen)
+        elif row == "pair":
+            if self.remote != _state.get("remote", False):                 # طبّق الخيار قبل فتح شاشة الاقتران
+                save_settings(self.themeKey(), self.anim, self.mainmenu, self.splash, self.view, self.autoupdate,
+                              self.notifications, self.updatecheck, self.backupdir, self.updatealert, self.pkgrefresh,
+                              self.autoram, self.remote)
+                configure_remote_server()
+            self.session.open(PairScreen)
         else:
             self.save()
 
@@ -4741,8 +4763,10 @@ class SettingsScreen(Screen):
         if self.updatecheck:
             _upd["started"] = False
         save_settings(theme, self.anim, self.mainmenu, self.splash, self.view, self.autoupdate, self.notifications,
-                      self.updatecheck, self.backupdir, self.updatealert, self.pkgrefresh, self.autoram)
+                      self.updatecheck, self.backupdir, self.updatealert, self.pkgrefresh, self.autoram,
+                      self.remote)
         configure_ram_monitor()
+        configure_remote_server()
         configure_notification_monitor()
         self.close(changed)
 
@@ -5194,6 +5218,419 @@ class RamScreen(Screen):
     def confirmRestart(self, answer):
         if answer:
             self.session.open(TryQuitMainloop, 3)
+
+
+# ============================ تطبيق الهاتف: الخدمة والاقتران ============================
+_remote = {"api": None, "store": None, "tcp": None, "udp": None, "jobs": None, "session": None}
+
+
+def is_lan_ip(ip):
+    try:
+        import ipaddress
+        a = ipaddress.ip_address(str(ip).split("%")[0])
+        if getattr(a, "ipv4_mapped", None):
+            a = a.ipv4_mapped
+        return a.is_private or a.is_loopback or a.is_link_local
+    except Exception:
+        return False
+
+
+def box_name():
+    for path in ("/proc/stb/info/model", "/etc/hostname"):
+        name = read_file(path, "").strip()
+        if name:
+            return name[:40]
+    return "Receiver"
+
+
+class PanelBackend(object):
+    """What the mobile API may do. Everything goes through the panel's own, already guarded, functions."""
+
+    def __init__(self):
+        self.jobs = remote_api.Jobs()
+        self._cmd_text = None
+        self._cats = []
+
+    def name(self):
+        return box_name()
+
+    def version(self):
+        return PLUGIN_VERSION
+
+    # ---- data
+    def _items(self):
+        text = read_cache()
+        if text != self._cmd_text:
+            self._cmd_text = text
+            self._cats = parse_commands(text) if text else []
+        return self._cats
+
+    def _find(self, key):
+        for _cat, items in self._items():
+            for it in items:
+                if item_key(it) == key:
+                    return it
+        return None
+
+    def info(self):
+        try:
+            up = int(float(read_file("/proc/uptime", "0").split()[0]))
+        except Exception:
+            up = 0
+        hdd = {}
+        try:
+            st = os.statvfs("/media/hdd")
+            hdd = {"total_mb": st.f_blocks * st.f_frsize // 1048576, "free_mb": st.f_bavail * st.f_frsize // 1048576}
+        except Exception:
+            pass
+        image = ""
+        for line in read_file("/etc/image-version", "").splitlines():
+            if line.startswith(("distro=", "version=")):
+                image += line.split("=", 1)[1].strip() + " "
+        return {"name": box_name(), "image": image.strip() or (read_file("/etc/issue", "").splitlines() or [""])[0].strip(),
+                "python": sys.version.split()[0], "ip": get_ip(), "mac": remote_api.get_mac(), "uptime": up,
+                "panel": PLUGIN_VERSION, "ram": ram_summary(), "enigma_mb": enigma_rss_mb(), "hdd": hdd,
+                "notifications": notif_count(), "updates_enabled": updates_enabled()}
+
+    def plugins(self, q="", cat=""):
+        q = (q or "").strip().lower()
+        chk = installed_checker()
+        out = []
+        for c, items in self._items():
+            if cat and c != cat:
+                continue
+            for it in items:
+                if q and q not in (it["name"] + " " + it.get("author", "") + " " + it.get("desc", "")).lower():
+                    continue
+                inst = bool(chk(it))
+                out.append({"id": item_key(it), "name": it["name"], "author": it.get("author", ""), "cat": c,
+                            "desc": it.get("desc", "")[:200], "installed": inst,
+                            "update": bool(inst and update_available(it))})
+        return out
+
+    # ---- jobs
+    def _busy(self):
+        return {"error": "another job is running", "status": 409} if self.jobs.any_running() else None
+
+    def start_install(self, key, confirm=False):
+        busy = self._busy()
+        if busy:
+            return busy
+        it = self._find(key)
+        if not it:
+            return {"error": "plugin not found", "status": 404}
+        bad = scan_danger(it["cmd"])
+        if any(level >= 2 for level, _l, _t in bad):
+            return {"error": "blocked: critical operation found in the command", "status": 403,
+                    "warnings": [label for _lv, label, _tx in bad]}
+        if bad and not confirm:
+            return {"error": "confirmation required", "status": 409, "warnings": [label for _lv, label, _tx in bad]}
+        before = snapshot_system()
+
+        def done(rc):
+            _remote_call(self._finish, it, before, rc, False)
+        return {"job": self.jobs.start(it["cmd"], "install: " + it["name"], done)}
+
+    def start_remove(self, key):
+        busy = self._busy()
+        if busy:
+            return busy
+        it = self._find(key)
+        if not it:
+            return {"error": "plugin not found", "status": 404}
+        info = uninstall_info(it)
+        if not info:
+            return {"error": "not installed", "status": 404}
+        before = snapshot_system()
+
+        def done(rc):
+            _remote_call(self._finish, it, before, rc, True)
+        return {"job": self.jobs.start(build_uninstall_cmd(info), "remove: " + it["name"], done)}
+
+    def _finish(self, it, before, rc, removing):
+        try:
+            after = snapshot_system()
+            if removing:
+                finish_uninstall(it, after)
+            else:
+                record_install(it, before, after, rc)
+            reset_installed_cache()
+        except Exception as e:
+            dlog_error("remote job bookkeeping: %s" % e)
+
+    def job(self, jid, since):
+        return self.jobs.get(jid, since)
+
+    # ---- notifications / ram / backup
+    def notifications(self):
+        return load_notifs()
+
+    def delete_notifications(self, ids):
+        before = notif_count()
+        remove_notifs([x["id"] for x in load_notifs()] if ids is None else ids)
+        return before - notif_count()
+
+    def ram(self):
+        procs = [{"name": g["name"], "count": g["count"], "mb": round(g["mb"], 1), "protected": g["protected"],
+                  "note": g["note"]} for g in list_processes(15)]
+        plugs = [{"name": r["name"], "kind": r["kind"], "mods": r["mods"], "kb": int(r["kb"])} for r in loaded_plugins(15)]
+        return {"summary": ram_summary(), "enigma_mb": enigma_rss_mb(), "processes": procs, "plugins": plugs,
+                "auto": _state.get("autoram", "off")}
+
+    def free_ram(self):
+        before, after = free_ram()
+        return {"before": before, "after": after}
+
+    def clean_tmp(self):
+        files = tmp_candidates()
+        freed = clean_tmp(files)
+        return {"files": len(files), "freed_mb": round(freed / 1048576.0, 1)}
+
+    def make_backup(self):
+        folder = _state.get("backupdir") or backup_locations()[0][0]
+        target, n = make_backup(folder)
+        return {"path": target, "files": n}
+
+    def list_backups(self):
+        folder = _state.get("backupdir") or backup_locations()[0][0]
+        return [{"name": n, "stamp": backup_stamp(n)} for n in list_backups(folder)]
+
+    def restart_gui(self):
+        session = _remote.get("session")
+        if session is not None:
+            _remote_call(lambda: session.open(TryQuitMainloop, 3), delay=1.0)
+
+
+def _remote_call(fn, *args, delay=0.0):
+    """Run fn in the Enigma2 main thread (the reactor)."""
+    try:
+        from twisted.internet import reactor
+        if delay:
+            reactor.callFromThread(reactor.callLater, delay, fn, *args)
+        else:
+            reactor.callFromThread(fn, *args)
+    except Exception as e:
+        dlog_error("remote_call: %s" % e)
+
+
+def remote_api_obj():
+    if _remote["api"] is None:
+        dev = remote_api.device_id()
+        _remote["store"] = remote_api.PairingStore(dev)
+        _remote["api"] = remote_api.Api(_remote["store"], PanelBackend())
+    return _remote["api"]
+
+
+def start_remote_server():
+    """HTTP API (port 8765) + UDP discovery (8766), only when 'Mobile App Access' is On."""
+    if _remote["tcp"] is not None:
+        return True
+    try:
+        from twisted.internet import protocol, reactor
+        from twisted.web import resource, server
+    except Exception as e:
+        dlog_error("remote server: twisted not available (%s)" % e)
+        return False
+    api = remote_api_obj()
+
+    class ApiResource(resource.Resource):
+        isLeaf = True
+
+        def render(self, request):
+            try:
+                ip = request.getClientAddress().host or ""
+            except Exception:
+                ip = request.getClientIP() or ""
+            if not is_lan_ip(ip):
+                request.setResponseCode(403)
+                return b'{"error": "local network only"}'
+            try:
+                headers = dict((k.decode("latin-1"), v[0].decode("latin-1"))
+                               for k, v in request.requestHeaders.getAllRawHeaders() if v)
+                body = request.content.read(remote_api.MAX_BODY + 1) if request.content else b""
+                status, raw, extra = api.handle(request.method.decode("latin-1"), request.uri.decode("latin-1"),
+                                                headers, body, ip)
+            except Exception as e:
+                dlog_error("remote request: %s" % e)
+                status, raw, extra = 500, b'{"error": "internal error"}', {}
+            request.setResponseCode(status)
+            for k, v in extra.items():
+                request.setHeader(k.encode("latin-1"), v.encode("latin-1"))
+            return raw
+
+    class Discovery(protocol.DatagramProtocol):
+        def datagramReceived(self, data, addr):
+            if data.strip() == remote_api.DISCOVERY_QUERY and is_lan_ip(addr[0]):
+                try:
+                    self.transport.write(remote_api.discovery_reply(api), addr)
+                except Exception:
+                    pass
+    try:
+        _remote["tcp"] = reactor.listenTCP(remote_api.API_PORT, server.Site(ApiResource()))
+    except Exception as e:
+        dlog_error("remote server port %d: %s" % (remote_api.API_PORT, e))
+        return False
+    try:
+        _remote["udp"] = reactor.listenUDP(remote_api.DISCOVERY_PORT, Discovery())
+    except Exception as e:
+        dlog_error("remote discovery port: %s" % e)
+    return True
+
+
+def stop_remote_server():
+    for key in ("tcp", "udp"):
+        port = _remote.get(key)
+        if port is not None:
+            try:
+                port.stopListening()
+            except Exception:
+                pass
+            _remote[key] = None
+
+
+def configure_remote_server():
+    if _state.get("remote", False):
+        start_remote_server()
+    else:
+        stop_remote_server()
+
+
+def pair_skin():
+    c = tc()
+    side = 490
+    parts = [
+        '<screen name="MajorPanelPair" position="0,0" size="%d,%d" flags="wfNoBorder" backgroundColor="%s">' % (_W, _H, c["bg"]),
+        box((0, 0, 1920, 110), c["card"]),
+        '<eLabel position="0,%d" size="%d,%d" backgroundColor="%s" zPosition="1"/>' % (s(106), _W, max(2, s(4)), c["hdr"]),
+        wid("p_title", (60, 20, 1700, 70), font=46, fg=c["hi"], valign="center"),
+        box((160, 135, 1600, 800), c["card"], 24),
+        box((230, 200, side + 40, side + 40), "#FFFFFF", 16, z=2),
+        pixw("p_qr", (250, 220, side, side), z=3),
+        wid("p_scan", (210, 765, 560, 70), font=24, fg=c["muted"], halign="center", valign="top", z=3),
+        wid("p_dev", (860, 190, 840, 50), font=38, fg=c["hi"], valign="center", z=3),
+        wid("p_addr", (860, 240, 840, 40), font=28, fg=c["second"], valign="center", z=3),
+        wid("p_codelbl", (860, 310, 840, 36), font=26, fg=c["muted"], valign="center", z=3),
+        wid("p_code", (860, 346, 840, 120), font=104, fg=c["acc"], valign="center", z=3),
+        wid("p_timer", (860, 470, 840, 40), font=28, fg=c["warn"], valign="center", z=3),
+        wid("p_list", (860, 540, 840, 260), font=26, fg=c["text"], valign="top", z=3),
+    ]
+    for name, x, w, col in (("key_red", 40, 440, c["red"]), ("key_green", 500, 440, c["green"]),
+                            ("key_yellow", 960, 440, c["yellow"]), ("key_blue", 1420, 460, c["blue"])):
+        parts.append('<widget name="%s" %s font="Regular;%d" foregroundColor="#FFFFFF" backgroundColor="%s" '
+                     'cornerRadius="%d" halign="center" valign="center" zPosition="2"/>' % (
+                         name, rect(x, 955, w, 66), s(30), col, s(16)))
+    parts += [wid("hint", (40, 1030, 1840, 40), font=22, fg=c["omuted"], bg=c["bg"], halign="center", valign="center"),
+              '</screen>']
+    return "\n".join(parts)
+
+
+class PairScreen(Screen):
+    """Pair a phone: QR code + 6 digit code on the TV. The receiver is identified by its MAC; the secret is random."""
+
+    def __init__(self, session):
+        self.t = T()
+        self.skin = pair_skin()
+        Screen.__init__(self, session)
+        self.api = remote_api_obj()
+        self.known = len(self.api.store.clients)
+        self["p_title"] = Label(u"ربط تطبيق الهاتف | Pair Mobile App")
+        self["p_qr"] = Pixmap()
+        self["p_scan"] = Label(u"امسح الرمز من التطبيق\nScan this code with the app")
+        self["p_dev"] = Label("")
+        self["p_addr"] = Label("")
+        self["p_codelbl"] = Label(u"أو أدخل الرمز يدوياً | or type the code")
+        self["p_code"] = Label("")
+        self["p_timer"] = Label("")
+        self["p_list"] = Label("")
+        self["key_red"] = Label(u"إلغاء ربط الكل | Unpair all")
+        self["key_green"] = Label(u"رمز جديد | New code")
+        self["key_yellow"] = Label(u"")
+        self["key_blue"] = Label(u"إغلاق | Close")
+        self["hint"] = Label(u"")
+        self["actions"] = ActionMap(["OkCancelActions", "ColorActions"],
+                                    {"green": self.newCode, "ok": self.newCode, "red": self.askRevoke,
+                                     "blue": self.close, "cancel": self.close}, -1)
+        self.timer = eTimer()
+        try:
+            self.timer.callback.append(self.tick)
+        except AttributeError:
+            self._conn = self.timer.timeout.connect(self.tick)
+        self.onLayoutFinish.append(self.start)
+        self.onClose.append(self.release)
+
+    def release(self):
+        try:
+            self.timer.stop()
+            del self.timer.callback[:]
+        except Exception:
+            pass
+        self.api.pairing.close()                    # الرمز لا يبقى صالحاً بعد إغلاق الشاشة
+        release_actions(self["actions"])
+        try:
+            os.remove(asset_path("pair_qr"))
+        except OSError:
+            pass
+
+    def start(self):
+        if not _state.get("remote", False):
+            self["p_code"].setText(u"--")
+            self["p_timer"].setText(u"فعّل Mobile App Access من الإعدادات أولاً")
+            self["hint"].setText(u"Enable 'Mobile App Access' in Settings first.")
+            return
+        start_remote_server()
+        self.newCode()
+        self.timer.start(1000, False)
+
+    def newCode(self):
+        if not _state.get("remote", False):
+            return
+        code = self.api.pairing.open()
+        host = get_ip() or "0.0.0.0"
+        name = box_name()
+        url = remote_api.pairing_url(remote_api.device_id(), host, remote_api.API_PORT, code, name)
+        try:
+            matrix = remote_api.qr_matrix(url, "M")
+            w, h, raw = remote_api.qr_png_raw(matrix, 10, 2)
+            os.makedirs(ASSET_DIR, exist_ok=True)
+            write_png_rgba(asset_path("pair_qr"), w, h, raw)
+            ptr = LoadPixmap(asset_path("pair_qr"))
+            if ptr is not None and self["p_qr"].instance is not None:
+                self["p_qr"].instance.setPixmap(ptr)
+                self["p_qr"].instance.show()
+        except Exception as e:
+            dlog_error("pair qr: %s" % e)
+        self["p_dev"].setText(u"%s   (%s)" % (name, remote_api.get_mac()))
+        self["p_addr"].setText(u"%s : %d" % (host, remote_api.API_PORT))
+        self["p_code"].setText(u"%s %s" % (code[:3], code[3:]))
+        self["hint"].setText(u"GREEN / OK : new code     RED : unpair all     EXIT : close")
+        self.known = len(self.api.store.clients)
+        self.tick()
+
+    def tick(self):
+        left = self.api.pairing.remaining()
+        paired = self.api.store.listing()
+        if len(paired) > self.known:
+            self.known = len(paired)
+            self["p_timer"].setText(u"تم الربط بنجاح | Paired: %s" % paired[0]["name"])
+        elif left:
+            self["p_timer"].setText(u"ينتهي الرمز خلال %d ثانية | expires in %d s" % (left, left))
+        else:
+            self["p_timer"].setText(u"انتهى الرمز - اضغط الأخضر | Code expired - press GREEN")
+        self.known = len(paired)
+        lines = [u"%s   (%s)" % (c["name"], time.strftime("%Y-%m-%d %H:%M", time.localtime(c["last"]))) for c in paired[:6]]
+        self["p_list"].setText((u"الأجهزة المرتبطة | Paired devices:\n" + u"\n".join(lines)) if lines
+                               else u"لا توجد أجهزة مرتبطة | No paired devices")
+
+    def askRevoke(self):
+        if not self.api.store.clients:
+            return
+        ask(self.session, self.revoke, u"إلغاء ربط كل الهواتف؟\nUnpair ALL phones?", default=False, warn=True)
+
+    def revoke(self, answer):
+        if answer:
+            self.api.store.revoke_all()
+            self.known = 0
+            self.tick()
 
 
 def notif_sel_attr(w, h):
