@@ -439,6 +439,12 @@ wget -q \"--no-check-certificate\" https://github.com/s3n0/e2plugins/raw/master/
 ## === # Ciefp Picon Manager - Pavel Cief # = # أدة إضافة بيكونات محتلفة لقنوات الاقمار # === #
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPiconManager/main/installer.sh -O - | /bin/sh
 
+## === # White Picons - Fairbird # = # أدة إضافة بيكونات بيضاء خاصة بأداة إظهار إشارة القنوات # === #
+wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerWhitePicons.sh -O - | /bin/sh
+
+## === # Black Picons - Fairbird # = # أدة إضافة بيكونات سوداء خاصة بأداة إظهار إشارة القنوات # === #
+wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/picons/installerBlackPicons.sh -O - | /bin/sh
+
 ## ============================== +++ Bootlogos +++ ============================= ##
 
 ## === # Bootlogo_B0001 - John Kamel # = # إضافة شعار إقلاع صورة أوبن إيه تي في 8 الاصلية # === #
