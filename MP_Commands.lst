@@ -110,8 +110,8 @@ cd /tmp && wget --no-check-certificate -O Panel_2.0.1_all.ipk https://major309ro
 ## === # Linuxsat panel - Belfagor # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
 wget -q "--no-check-certificate" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh
 
-## === # Elie Sat Panel Grid - Elie # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
-URL="https://dreambox4u.com/eliesat/ElieSatPanelInstaller/ElieSatPanelInstaller.sh?t=$(date +%s)"; wget -q "--no-check-certificate" --user-agent="Mozilla/5.0" -O- "$URL" 2>/dev/null | sh || curl -sL -A "Mozilla/5.0" "$URL" 2>/dev/null | sh
+## === # Elie Sat Panel - Elie # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
+wget -q \"--no-check-certificate\" https://gitlab.com/eliesat/eliesatpanel/-/raw/main/eliesatpanel.sh -O - | /bin/sh
 
 ## === # Magic Panel Max - Hamdy Ahmed # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
 wget -q "--no-check-certificate" https://raw.githubusercontent.com/Ham-ahmed/M15/refs/heads/main/MagicPanelMax-install.sh -O - | /bin/sh
