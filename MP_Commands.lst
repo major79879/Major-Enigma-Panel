@@ -415,6 +415,9 @@ wget -q https://raw.githubusercontent.com/dorinelu/KidsSafeBouquets/main/install
 ## === # Chocholousek Picons - S3N0 # = # أدة إضافة بيكونات محتلفة لقنوات الاقمار # === #
 wget https://github.com/s3n0/e2plugins/raw/master/ChocholousekPicons/online-setup -O - | /bin/sh
 
+## === # Chocholousek Picons - S3N0 # = # أدة إضافة بيكونات محتلفة لقنوات الاقمار # === #
+wget -q \"--no-check-certificate\" https://github.com/s3n0/e2plugins/raw/master/ChocholousekPicons/online-setup -O - | bash -s install
+
 ## ============================== +++ Bootlogos +++ ============================= ##
 
 ## === # Bootlogo_B0001 - John Kamel # = # إضافة شعار إقلاع صورة أوبن إيه تي في 8 الاصلية # === #
