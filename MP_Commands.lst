@@ -175,6 +175,9 @@ wget https://raw.githubusercontent.com/fairbird/NewVirtualKeyBoard/main/installe
 ## === # Neo Boot - Ibrahem Hamdan # = # أداة للتنقل بين الصور المختلفة # === ##
 wget -O /tmp/neoboot.ipk "https://raw.githubusercontent.com/xximhxx/Neoboot/main/NeoBoot-Ibrahem-Hamdan.ipk" && opkg install /tmp/neoboot.ipk
 
+## === # Xtra Event - Digit Eng # = # أداة لأظهار البوسترات # === ##
+wget -q --no-check-certificate https://github.com/digiteng/xtra/raw/main/xtraEvent.sh -O - | /bin/sh
+
 ## ============================= +++ SoftCam +++ ============================ ##
 
 ## === # Update SoftCam Keys - John Kamel # = # تحديث ملف شفرات السوفتكام # === ##
