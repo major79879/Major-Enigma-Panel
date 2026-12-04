@@ -418,6 +418,9 @@ wget https://github.com/s3n0/e2plugins/raw/master/ChocholousekPicons/online-setu
 ## === # Chocholousek Picons - S3N0 # = # أدة إضافة بيكونات محتلفة لقنوات الاقمار # === #
 wget -q \"--no-check-certificate\" https://github.com/s3n0/e2plugins/raw/master/ChocholousekPicons/online-setup -O - | bash -s install
 
+## === # Ciefp Picon Manager - Pavel Cief # = # أدة إضافة بيكونات محتلفة لقنوات الاقمار # === #
+wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPiconManager/main/installer.sh -O - | /bin/sh
+
 ## ============================== +++ Bootlogos +++ ============================= ##
 
 ## === # Bootlogo_B0001 - John Kamel # = # إضافة شعار إقلاع صورة أوبن إيه تي في 8 الاصلية # === #
