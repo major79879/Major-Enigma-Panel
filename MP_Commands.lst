@@ -140,6 +140,9 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/Ciefp
 ## === # Levi 45 Panel - Levi 45 # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/levi-45/Addon/main/installer.sh -O - | /bin/sh
 
+## === # Tivi Mate Manager - Opes Boy # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
+wget -qO- https://raw.githubusercontent.com/opesboy/TiviMateManager/main/install.sh | sh
+
 ## ============================== +++ Tools +++ ============================== ##
 
 ## === # Arabic Savior - Fairbird # = # تحسين دعم اللغة العربية وإصلاح مشاكل الخطوط والترجمة # === ##
