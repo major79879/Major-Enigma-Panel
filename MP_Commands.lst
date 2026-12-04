@@ -314,6 +314,9 @@ wget -qO- https://raw.githubusercontent.com/opesboy/TiviMateE2/main/install.sh |
 ## === # Kanasa Stream - Kanasa # = # أداة تشغيل أي بي تي في للمواقع المجانية # === ##
 wget -O - https://kanasastream.online/enigma2/install.sh | sh
 
+## === # X Portal - Azrou Karim # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ##
+wget -q --no-check-certificate https://raw.githubusercontent.com/azroukarim/XPortal/refs/heads/main/installer.sh -O - | /bin/sh
+
 ## =============================== +++ Skins +++ ============================== ##
 
 ## === # Aglare ATV - Mohamed Nasser # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
