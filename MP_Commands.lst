@@ -230,6 +230,9 @@ wget -qO- https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Pl
 ## === # My Hits - Mohamed Nasser # = # أداة تحميل وتشغيل الأغاني # === ##
 wget -qO - https://raw.githubusercontent.com/popking159/myhits/refs/heads/main/myinstaller.sh | /bin/sh
 
+## === # Orange Audio - Mohamed Nasser # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
+wget -qO- https://raw.githubusercontent.com/popking159/OrangeAudio/main/installer.sh | sh
+
 ## === # Audio Sync - Mizouh 1984 # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
 wget -q "--no-check-certificate" [https://raw.githubusercontent.com/mizouh1984/AudioSync/main/installer.sh](https://raw.githubusercontent.com/mizouh1984/AudioSync/main/installer.sh) -O - | /bin/sh
 
