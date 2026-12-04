@@ -346,6 +346,9 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStr
 
 ## =============================== +++ Skins +++ ============================== ##
 
+## === # Aglare - Mohamed Nasser # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
+wget -qO - https://raw.githubusercontent.com/popking159/aglare/main/myinstaller.sh | /bin/sh
+
 ## === # Aglare ATV - Mohamed Nasser # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
 wget -qO - https://raw.githubusercontent.com/popking159/skins/refs/heads/main/aglareatv/myinstaller.sh | /bin/sh
 
