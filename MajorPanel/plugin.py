@@ -89,7 +89,7 @@ TITLE = "Major Enigma Panel"
 CREDIT = "By John Kamel"
 # تحديث البانل نفسه (إعادة التثبيت) - ملف installer.sh موجود في جذر المستودع (خارج مجلد MajorPanel)
 INSTALLER_URL = GITHUB_RAW + "/installer.sh"
-PLUGIN_VERSION = "4.4"                                        # رقم إصدار هذه النسخة (يظهر V12) - غيّره مع كل إصدار
+PLUGIN_VERSION = "4.5"                                        # رقم إصدار هذه النسخة (يظهر V12) - غيّره مع كل إصدار
 VERSION_URL = GITHUB_RAW + "/Version.txt"                    # ملف الإصدار على GitHub: يحوي رقماً فقط مثل 12
 PLUGIN_IMAGES_URL = GITHUB_RAW + "/MajorPanel/pluginImages.json"
 UPDATE_CMD = 'wget -q --no-check-certificate -O - "%s" | /bin/sh -s norestart' % INSTALLER_URL
@@ -4487,7 +4487,7 @@ def settings_sel_attr(w, h):
     """Rounded selection bar for the Settings rows (any theme, any resolution). Returns '' on failure."""
     t = T()
     try:
-        p = asset_path("sel_settings_%s" % _state["theme"])
+        p = asset_path("sel_settings_%dx%d_%s" % (w, h, _state["theme"]))
         if not os.path.isfile(p):
             os.makedirs(os.path.dirname(p), exist_ok=True)
             make_rounded_sel(p, s(w), s(h), t["card"], t["sel"], inset=max(2, s(5)), radius=max(6, s(16)),
@@ -5221,7 +5221,7 @@ class RamScreen(Screen):
 
 
 # ============================ تطبيق الهاتف: الخدمة والاقتران ============================
-_remote = {"api": None, "store": None, "tcp": None, "udp": None, "jobs": None, "session": None}
+_remote = {"api": None, "store": None, "tcp": None, "udp": None, "jobs": None, "session": None, "port": None}
 
 
 def is_lan_ip(ip):
@@ -5265,11 +5265,15 @@ class PanelBackend(object):
             self._cats = parse_commands(text) if text else []
         return self._cats
 
+    def _indexed(self):
+        """[(unique id, item)]: two plugins with the same name in one category must not share an id."""
+        flat = [it for _cat, items in self._items() for it in items]
+        return list(zip(remote_api.unique_ids([item_key(it) for it in flat]), flat))
+
     def _find(self, key):
-        for _cat, items in self._items():
-            for it in items:
-                if item_key(it) == key:
-                    return it
+        for uid, it in self._indexed():
+            if uid == key:
+                return it
         return None
 
     def info(self):
@@ -5296,16 +5300,16 @@ class PanelBackend(object):
         q = (q or "").strip().lower()
         chk = installed_checker()
         out = []
-        for c, items in self._items():
+        for uid, it in self._indexed():
+            c = it.get("cat", "")
             if cat and c != cat:
                 continue
-            for it in items:
-                if q and q not in (it["name"] + " " + it.get("author", "") + " " + it.get("desc", "")).lower():
-                    continue
-                inst = bool(chk(it))
-                out.append({"id": item_key(it), "name": it["name"], "author": it.get("author", ""), "cat": c,
-                            "desc": it.get("desc", "")[:200], "installed": inst,
-                            "update": bool(inst and update_available(it))})
+            if q and q not in (it["name"] + " " + it.get("author", "") + " " + it.get("desc", "")).lower():
+                continue
+            inst = bool(chk(it))
+            out.append({"id": uid, "name": it["name"], "author": it.get("author", ""), "cat": c,
+                        "desc": it.get("desc", "")[:200], "installed": inst,
+                        "update": bool(inst and update_available(it))})
         return out
 
     # ---- jobs
@@ -5465,15 +5469,20 @@ def start_remote_server():
                     self.transport.write(remote_api.discovery_reply(api), addr)
                 except Exception:
                     pass
-    try:
-        _remote["tcp"] = reactor.listenTCP(remote_api.API_PORT, server.Site(ApiResource()))
-    except Exception as e:
-        dlog_error("remote server port %d: %s" % (remote_api.API_PORT, e))
+    site = server.Site(ApiResource())
+    port, listener = remote_api.choose_port(remote_api.port_candidates(remote_api.load_port_pref()),
+                                            lambda p: reactor.listenTCP(p, site))
+    if listener is None:
+        dlog_error("remote server: no free port in %s" % (remote_api.API_PORTS,))
         return False
-    try:
-        _remote["udp"] = reactor.listenUDP(remote_api.DISCOVERY_PORT, Discovery())
-    except Exception as e:
-        dlog_error("remote discovery port: %s" % e)
+    _remote["tcp"] = listener
+    _remote["port"] = port
+    api.port = port
+    remote_api.save_port_pref(port)
+    if port != remote_api.API_PORT:
+        dlog_error("remote server: port %d is taken by another service, using %d" % (remote_api.API_PORT, port))
+    uport, ulistener = remote_api.choose_port(remote_api.DISCOVERY_PORTS, lambda p: reactor.listenUDP(p, Discovery()))
+    _remote["udp"] = ulistener
     return True
 
 
@@ -5577,7 +5586,11 @@ class PairScreen(Screen):
             self["p_timer"].setText(u"فعّل Mobile App Access من الإعدادات أولاً")
             self["hint"].setText(u"Enable 'Mobile App Access' in Settings first.")
             return
-        start_remote_server()
+        if not start_remote_server():
+            self["p_code"].setText(u"--")
+            self["p_timer"].setText(u"تعذر تشغيل الخدمة: كل المنافذ مشغولة | Service could not start (ports busy)")
+            self["hint"].setText(u"Ports tried: %s" % ", ".join(str(p) for p in remote_api.API_PORTS))
+            return
         self.newCode()
         self.timer.start(1000, False)
 
@@ -5587,7 +5600,8 @@ class PairScreen(Screen):
         code = self.api.pairing.open()
         host = get_ip() or "0.0.0.0"
         name = box_name()
-        url = remote_api.pairing_url(remote_api.device_id(), host, remote_api.API_PORT, code, name)
+        port = _remote.get("port") or remote_api.API_PORT
+        url = remote_api.pairing_url(remote_api.device_id(), host, port, code, name)
         try:
             matrix = remote_api.qr_matrix(url, "M")
             w, h, raw = remote_api.qr_png_raw(matrix, 10, 2)
@@ -5600,7 +5614,7 @@ class PairScreen(Screen):
         except Exception as e:
             dlog_error("pair qr: %s" % e)
         self["p_dev"].setText(u"%s   (%s)" % (name, remote_api.get_mac()))
-        self["p_addr"].setText(u"%s : %d" % (host, remote_api.API_PORT))
+        self["p_addr"].setText(u"%s : %d" % (host, port))
         self["p_code"].setText(u"%s %s" % (code[:3], code[3:]))
         self["hint"].setText(u"GREEN / OK : new code     RED : unpair all     EXIT : close")
         self.known = len(self.api.store.clients)
@@ -5636,10 +5650,10 @@ class PairScreen(Screen):
 def notif_sel_attr(w, h):
     t = T()
     try:
-        p = asset_path("sel_notif_%s" % _state["theme"])
+        p = asset_path("sel_notif_%dx%d_%s" % (w, h, _state["theme"]))
         if not os.path.isfile(p):
             os.makedirs(os.path.dirname(p), exist_ok=True)
-            make_rounded_sel(p, s(w), s(h), t["card"], t["sel"], inset=max(2, s(5)), radius=max(6, s(16)),
+            make_rounded_sel(p, s(w), s(h), t["card"], t["sel"], inset=max(2, s(4)), radius=max(6, s(16)),
                              light=t.get("light", False))
         return ' selectionPixmap="%s"' % p
     except Exception as e:
