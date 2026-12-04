@@ -137,6 +137,9 @@ wget -O /tmp/install-skybluestore.sh https://updates.skyblue1.us/e2/install-skyb
 ## === # Ciefp Plugins - Pavel Cief # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpPlugins/main/installer.sh -O - | /bin/sh
 
+## === # Levi 45 Panel - Levi 45 # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
+wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/levi-45/Addon/main/installer.sh -O - | /bin/sh
+
 ## ============================== +++ Tools +++ ============================== ##
 
 ## === # Arabic Savior - Fairbird # = # تحسين دعم اللغة العربية وإصلاح مشاكل الخطوط والترجمة # === ##
