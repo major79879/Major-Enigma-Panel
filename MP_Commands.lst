@@ -219,6 +219,9 @@ cd /tmp && wget https://raw.githubusercontent.com/Shr776/PomBiss/main/installer.
 ## === # Live Feed - Biko 73 # = # أداة للبحث عن الفيدات وإظهار وإدخال شفراتها # === ##
 wget -q "--no-check-certificate" [https://raw.githubusercontent.com/biko-73/Live_Feed/main/installer.sh](https://raw.githubusercontent.com/biko-73/Live_Feed/main/installer.sh) -O - | /bin/sh
 
+## === # Ciefp Oscam Editor - Pavel Cief # = # أداة لإضافة و إدارة و تشغيل إشتراكات السوفتكام # === ##
+wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOscamEditor/main/installer.sh -O - | /bin/sh
+
 ## ============================== +++ Audio +++ ============================== ##
 
 ## === # IP Audio Pro - Zakaria Khadiri # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
