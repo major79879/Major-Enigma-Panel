@@ -29,8 +29,11 @@ import uuid
 from urllib.parse import parse_qs, quote, urlsplit
 
 API_VERSION = 1
-API_PORT = 8765
-DISCOVERY_PORT = 8766
+API_PORT = 8765                         # preferred port
+API_PORTS = (8765, 8790, 8791, 8792, 8793, 8794)          # tried in this order when the preferred one is taken
+DISCOVERY_PORTS = (8766, 8767, 8768, 8769, 8770)           # UDP: the app asks on all of them
+DISCOVERY_PORT = DISCOVERY_PORTS[0]
+PORT_PREF_FILE = "/etc/enigma2/majorpanel_port.txt"       # last port that worked: the phone keeps finding us
 DISCOVERY_QUERY = b"MAJORPANEL?"
 PAIR_FILE = "/etc/enigma2/majorpanel_pairing.json"
 MIRROR_SUBDIR = "MajorPanel"
@@ -75,6 +78,54 @@ def mirror_dirs():
                 out.append(os.path.join(p, MIRROR_SUBDIR))
     except OSError:
         pass
+    return out
+
+
+# ======================================================================= ports
+def load_port_pref(path=PORT_PREF_FILE):
+    try:
+        with open(path) as f:
+            v = int(f.read().strip())
+        return v if v in API_PORTS else None
+    except Exception:
+        return None
+
+
+def save_port_pref(port, path=PORT_PREF_FILE):
+    try:
+        with open(path, "w") as f:
+            f.write(str(int(port)))
+    except Exception:
+        pass
+
+
+def port_candidates(pref=None):
+    """The remembered port first, then the defaults. Another service may already own 8765 on the receiver."""
+    out = []
+    for p in ((pref,) if pref else ()) + API_PORTS:
+        if p and p not in out:
+            out.append(p)
+    return out
+
+
+def choose_port(candidates, bind):
+    """bind(port) must raise when the port is taken. Returns (port, result) of the first free one, else (None, None)."""
+    for p in candidates:
+        try:
+            return p, bind(p)
+        except Exception:
+            continue
+    return None, None
+
+
+def unique_ids(keys):
+    """Plugins with the same key (same name twice in one category) get '~2', '~3'... so every id is unique."""
+    seen = {}
+    out = []
+    for k in keys:
+        n = seen.get(k, 0) + 1
+        seen[k] = n
+        out.append(k if n == 1 else "%s~%d" % (k, n))
     return out
 
 
@@ -333,12 +384,13 @@ class Api:
         self.nonces = {}
         self.pair_fails = {}
         self.lock = threading.Lock()
+        self.port = API_PORT                    # set to the port that was really bound
 
     # ---- public bits
     def hello(self):
         b = self.backend
         return {"app": "MajorPanel", "api": API_VERSION, "id": self.store.dev_id, "name": b.name(), "version": b.version(),
-                "paired": bool(self.store.clients), "pairing": self.pairing.is_open(), "port": API_PORT,
+                "paired": bool(self.store.clients), "pairing": self.pairing.is_open(), "port": self.port,
                 "time": int(time.time())}
 
     # ---- helpers
