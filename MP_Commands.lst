@@ -323,6 +323,9 @@ wget -q --no-check-certificate https://raw.githubusercontent.com/azroukarim/XPor
 ## === # Vavoo - Belfagor # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ## 
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/vavoo/main/installer.sh -O - | /bin/sh
 
+## === # X Streamity - Kiddac # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ## 
+wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh
+
 ## =============================== +++ Skins +++ ============================== ##
 
 ## === # Aglare ATV - Mohamed Nasser # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
