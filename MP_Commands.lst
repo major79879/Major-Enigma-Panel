@@ -181,6 +181,9 @@ wget -O /tmp/neoboot.ipk "https://raw.githubusercontent.com/xximhxx/Neoboot/main
 ## === # Ciefp Dish Pointer - Pavel Cief # = # أداة لإعدادات الاقمار # === ##
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpDishPointer/main/installer.sh -O - | /bin/sh
 
+## === # E2 Doctor Plugin - Oli Oli # = # أداة لاكتشاف واصلاح مشاكل صور الانيجما # === ##
+wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/E2-Doctor-Plugin/main/installer.sh -O - | /bin/sh
+
 ## ============================= +++ SoftCam +++ ============================ ##
 
 ## === # Update SoftCam Keys - John Kamel # = # تحديث ملف شفرات السوفتكام # === ##
