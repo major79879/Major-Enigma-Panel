@@ -303,6 +303,9 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/Ciefp
 ## === # Xtra Event - Digiteng # = # أداة جلب البوسترات وبيانات الأحداث والأفلام من دليل البرامج الإلكتروني # === ##
 wget -q --no-check-certificate https://github.com/digiteng/xtra/raw/main/xtraEvent.sh -O - | /bin/sh
 
+## === # Xtra Event - Mohamed Nasser # = # أداة جلب البوسترات وبيانات الأحداث والأفلام من دليل البرامج الإلكتروني # === ##
+wget -q \"--no-check-certificate\" https://github.com/popking159/xtraeventplugin/raw/main/xtraevent-install.sh -O - | /bin/sh
+
 ## =============================== +++ IPTV +++ ============================== ##
 
 ## === # E2I Player - OE Mirrors # = # أداة تشغيل المحتوى المرئي عبر الإنترنت من مصادر متعددة # === ## 
