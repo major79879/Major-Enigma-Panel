@@ -178,9 +178,6 @@ wget https://raw.githubusercontent.com/fairbird/NewVirtualKeyBoard/main/installe
 ## === # Neo Boot - Ibrahem Hamdan # = # أداة للتنقل بين الصور المختلفة # === ##
 wget -O /tmp/neoboot.ipk "https://raw.githubusercontent.com/xximhxx/Neoboot/main/NeoBoot-Ibrahem-Hamdan.ipk" && opkg install /tmp/neoboot.ipk
 
-## === # Xtra Event - Digit Eng # = # أداة لأظهار البوسترات # === ##
-wget -q --no-check-certificate https://github.com/digiteng/xtra/raw/main/xtraEvent.sh -O - | /bin/sh
-
 ## ============================= +++ SoftCam +++ ============================ ##
 
 ## === # Update SoftCam Keys - John Kamel # = # تحديث ملف شفرات السوفتكام # === ##
@@ -284,6 +281,9 @@ wget --no-check-certificate -qO- "https://raw.githubusercontent.com/asdrere123-a
 
 ## === # EPG Grabber - Ziko # = # أداة إستيراد وتحديث بيانات دليل البرامج الإلكتروني من مصادر متعددة # === ##
 wget -q "--no-check-certificate" https://raw.githubusercontent.com/ziko-ZR1/Epg-plugin/master/Download/installer.sh -O - | /bin/sh
+
+## === # Ciefp Open Subtitles - Pavel Cief # = # أداة ترجمة دليل البرامج الإلكتروني # === ##
+wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpOpenSubtitles/main/installer.sh -O - | /bin/sh
 
 ## === # Xtra Event - Digiteng # = # أداة جلب البوسترات وبيانات الأحداث والأفلام من دليل البرامج الإلكتروني # === ##
 wget -q --no-check-certificate https://github.com/digiteng/xtra/raw/main/xtraEvent.sh -O - | /bin/sh
