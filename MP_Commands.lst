@@ -175,6 +175,9 @@ wget -qO - https://raw.githubusercontent.com/popking159/customchannelselection/r
 ## === # sky Blue Scan - Mohamed El Fatlawy # = # أداة تمكنك من التحكم في ترتيب وحذف القنوات # === ## 
 wget -O /tmp/install-skybluescan.sh https://updates.skyblue1.us/e2/install-skybluescan.sh && sh /tmp/install-skybluescan.sh && reboot
 
+## === # Thamer Channels - Thamer Rahem # = # أداة تمكنك من التحكم في ترتيب وحذف القنوات # === ## 
+wget -q --no-check-certificate https://raw.githubusercontent.com/thamerrahem7-cyber/THAMER7/main/channels-installer.sh -O - | /bin/sh
+
 ## === # Backup Flash - Fairbird # = # أداة لإنشاء نسخة احتياطية كاملة من النظام الحالي واستعادتها بسهولة عند الحاجة # === ##
 wget https://raw.githubusercontent.com/fairbird/backupflash/main/installer.sh -O - | /bin/sh
 
@@ -193,16 +196,25 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/gutosie/neo
 ## === # Ciefp Dish Pointer - Pavel Cief # = # أداة لإعدادات الاقمار # === ##
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpDishPointer/main/installer.sh -O - | /bin/sh
 
-## === # E2 Doctor Plugin - Oli Oli # = # أداة لاكتشاف واصلاح مشاكل صور الانيجما # === ##
+## === # E2 Doctor - Oli Oli # = # أداة لاكتشاف واصلاح مشاكل صور الانيجما # === ##
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/E2-Doctor-Plugin/main/installer.sh -O - | /bin/sh
+
+## === # Remote Channel Stream Converter - Ahmed Romeh # = # أداة تحويل باقات قنوات الجهاز لباقات استريم تعمل على جهاز اخر # === ##
+wget -q --no-check-certificate https://raw.githubusercontent.com/online4tech/online4Tech/main/downloads/enigma2-plugin-extensions-rcsc-settvbox4u_2.1.2_all.ipk -O /tmp/rcsc.ipk && opkg install /tmp/rcsc.ipk && init 4 && sleep 2 && init 3
 
 ## ============================= +++ SoftCam +++ ============================ ##
 
 ## === # Update SoftCam Keys - John Kamel # = # تحديث ملف شفرات السوفتكام # === ##
 wget -qO- https://raw.githubusercontent.com/major79879/LinuxCommands/refs/heads/main/update_linuxcommands.sh | bash
 
+## === # Update SoftCam Keys - Mohamed OS # = # تحديث ملف شفرات السوفتكام # === #
+wget -O /etc/tuxbox/config/SoftCam.Key https://raw.githubusercontent.com/MOHAMED19OS/SoftCam_Emu/main/Enigma2/SoftCam.Key
+
 ## === # NCam EMU - Fairbird # = # أداة لإضافة و إدارة و تشغيل إشتراكات السوفتكام # === ## 
 wget https://raw.githubusercontent.com/biko-73/Ncam_EMU/main/installer.sh -O - | /bin/sh
+
+## === # NCam EMU V16 - Ahmed Romeh # = # أداة لإضافة و إدارة و تشغيل إشتراكات السوفتكام # === ## 
+cd /tmp && wget --no-check-certificate -O ncam.ipk "https://raw.githubusercontent.com/online4tech/Online4Tech-Repository/main/plugins/enigma2-plugin-softcams-ncam_V16.0-r0_all.ipk" && echo "4bca4ad834fccdea0407de3ece31660fbc9882f0e137a42b445b6a53b94e548d  ncam.ipk" | sha256sum -c - && opkg install /tmp/ncam.ipk
 
 ## === # Oscam Emu - Linuxsat # = # أداة لإضافة و إدارة و تشغيل إشتراكات السوفتكام # === ##
 wget https://raw.githubusercontent.com/biko-73/OsCam_EMU/main/installer.sh -O - | /bin/sh
@@ -239,6 +251,9 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/Ciefp
 
 ## === # Alternative Softcam Manager - Saied Elfar # = #  أداة لإضافة و إدارة و تشغيل إشتراكات السوفتكام وتحديث السوفتكام # === ##
 wget -qO- "https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/main/installer_alternativesoftcammanager_auto.sh?nocache=$(date +%s)" | /bin/sh
+
+## === # Multi Cam Adder - Emil Nabil # = #  أداة لإضافة إشتراكات الشيرنج على الاوسكام والانكام من الريموت مباشرة # === ##
+wget https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/MultiCamAdder/installer.sh -O - | /bin/sh
 
 ## ============================== +++ Audio +++ ============================== ##
 
@@ -356,6 +371,9 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor200
 ## === # X Streamity - Kiddac # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ## 
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh
 
+## === # Multi Iptv Adder - Emil Nabil # = # أداة إضافة إشتراكات الأي بي تي في ليعمل على اضافات متعددة # === ## 
+wget https://raw.githubusercontent.com/emilnabil/download-plugins/refs/heads/main/MultiIptvAdder/installer.sh -O - | /bin/sh
+
 ## =============================== +++ Skins +++ ============================== ##
 
 ## === # Aglare - Mohamed Nasser # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
@@ -417,6 +435,9 @@ wget -q --no-check-certificate https://gitlab.com/hmeng80/addons/-/raw/main/metr
 ## === # Foot On Sat - Fairbird # = # أداة لإظهار نتائج وقنوات المباريات # === #
 wget https://raw.githubusercontent.com/fairbird/FootOnsat/main/Download/install.sh -O - | /bin/sh
 
+## === # Foot On Sat - Ziko # = # أداة لإظهار نتائج وقنوات المباريات # === #
+wget -q "--no-check-certificate" http://raw.githubusercontent.com/ziko-ZR1/FootOnsat/main/Download/install.sh -O - | /bin/sh
+
 ## === # Football Events - Shagi Shokran # = # أداة لإظهار نتائج وقنوات المباريات # === #
 wget -qO- "https://events.r108.me/api/install.php?t=79ccdfdd64293a02245def1c0be1ff66" | sh
 
@@ -426,8 +447,11 @@ wget -q "--no-check-certificate" https://raw.githubusercontent.com/islam-2412/Se
 ## === # E2 Currency Pro - Ramzus # = # أداة لمعرفة أسعار العملات والذهب # === #
 wget -qO- https://raw.githubusercontent.com/ramzus007/E2-Currency-Pro/main/installer.sh | sh
 
-## === # Signal Meter - Ibrahem Hamdy # = # أداة متطورة تمكنك من ضبط إشارة الطبق عن بعد عن طريق ربط البلاجن بتطبيق أندرويد يتصل عن بعد # === #
+## === # Signal Meter - Ibrahem Hamdan # = # أداة متطورة تمكنك من ضبط إشارة الطبق عن بعد عن طريق ربط البلاجن بتطبيق أندرويد يتصل عن بعد # === #
 u=https://raw.githubusercontent.com/xximhxx/SatEnigmaFinder/main; f=$(mktemp) && wget -O "$f" "$u/install-signalmeter.sh" && sh "$f" "$u"
+
+## === # Foot On Sat - Ahmed Mohammed Abbas # = # أداة لإظهار نتائج وقنوات المباريات # === #
+wget -q --no-check-certificate https://raw.githubusercontent.com/Ahmed-Mohammed-Abbas/SimplyScores/main/installer.sh -O - | /bin/sh
 
 ## === # Simply Cams - Ahmed Mohammed Abbas # = # أداة متطورة تمكنك من مشاهدة كاميرات منزلك على الرسيفر # === #
 wget -q -O - https://raw.githubusercontent.com/Ahmed-Mohammed-Abbas/SimplyCams/main/installer.sh | sh
