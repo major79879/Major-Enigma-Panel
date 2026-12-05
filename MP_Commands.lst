@@ -205,7 +205,7 @@ wget -q --no-check-certificate https://raw.githubusercontent.com/online4tech/onl
 ## ============================= +++ SoftCam +++ ============================ ##
 
 ## === # Update SoftCam Keys - John Kamel # = # تحديث ملف شفرات السوفتكام # === ##
-wget -qO- https://raw.githubusercontent.com/major79879/LinuxCommands/refs/heads/main/update_linuxcommands.sh | bash
+wget -qO- https://raw.githubusercontent.com/major79879/MajorKey/refs/heads/main/SoftCam%20Script%20Updater.sh | bash
 
 ## === # Update SoftCam Keys - Mohamed OS # = # تحديث ملف شفرات السوفتكام # === #
 wget -O /etc/tuxbox/config/SoftCam.Key https://raw.githubusercontent.com/MOHAMED19OS/SoftCam_Emu/main/Enigma2/SoftCam.Key
