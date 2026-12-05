@@ -379,7 +379,7 @@ wget -qO- https://raw.githubusercontent.com/dali44g/Obsidian-FHD/main/install.sh
 ## === # jihad Skin - Ahmed S # = # إسكين إحترافي بواجهة عصرية ومعلومات موسعة عن القنوات والمحتوى # === ##
 wget -q "--no-check-certificate" https://raw.githubusercontent.com/ahmeds200917/A…nstall_jihad.sh -O - | /bin/sh
 
-## === # Mohammed Skin # = # إسكين عربي حديث يتميز بتصميم أنيق وخفيف مع دعم أغلب الإضافات # === ##
+## === # Mohammed Skin - Mohamed Iraqy # = # إسكين عربي حديث يتميز بتصميم أنيق وخفيف مع دعم أغلب الإضافات # === ##
 wget -q --no-check-certificate "https://raw.githubusercontent.com/mido00020/MohammedSkin/main/installer.sh" -O - | /bin/sh
 
 ## === # X Dreamy - Insprion # = # إسكين إحترافي بواجهة عصرية ومعلومات موسعة عن القنوات والمحتوى # === ##
@@ -402,6 +402,9 @@ wget -O /tmp/maxypli.ipk 'https://raw.githubusercontent.com/popking159/skins/mai
 
 ## === # Thamer 7 - Thamer Rahem # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
 wget -q --no-check-certificate https://raw.githubusercontent.com/thamerrahem7-cyber/THAMER7/main/installer.sh -O - | /bin/sh
+
+## === # Novaler S FHD Green - Mohamed Nasser # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
+wget -O /tmp/enigma2-plugin-skins-novaler-s-fhd-green_4.0_all.ipk "https://github.com/major79879/Major_Addons/raw/refs/heads/main/enigma2-plugin-skins-novaler-s-fhd-green_4.0_all.ipk" && opkg install /tmp/enigma2-plugin-skins-novaler-s-fhd-green_4.0_all.ipk
 
 ## === # Metrix Poster - Mohamed Nasser # = # إضافات ومكونات وأشكال عرض حديثة للقنوات والأفلام لواجهة إسكين ماتريكس # === ##
 wget -O /tmp/metrix_skinparts.tar.gz 'https://raw.githubusercontent.com/popking159/skins/main/metrix_skinparts/metrix_skinparts_mnasr.tar.gz' && mkdir -p /tmp/metrix_skinparts && tar -xzf /tmp/metrix_skinparts.tar.gz -C /tmp/metrix_skinparts
