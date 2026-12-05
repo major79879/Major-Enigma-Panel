@@ -187,6 +187,9 @@ wget https://raw.githubusercontent.com/fairbird/NewVirtualKeyBoard/main/installe
 ## === # Ciefp Screen Grab - Pavel Cief # = # أداة لالتقاط صور من واجهة النظام # === #
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/CiefpScreenGrab/main/installer.sh -O - | /bin/sh
 
+## === # Neo Boot - Islam Salama # = # أداة للتنقل بين الصور المختلفة # === ##
+wget -q --no-check-certificate "https://raw.githubusercontent.com/islam-2412/neoboot/refs/heads/main/fury/installer.sh" -O - | /bin/sh
+
 ## === # Neo Boot - Ibrahem Hamdan # = # أداة للتنقل بين الصور المختلفة # === ##
 wget -O /tmp/neoboot.ipk "https://raw.githubusercontent.com/xximhxx/Neoboot/main/NeoBoot-Ibrahem-Hamdan.ipk" && opkg install /tmp/neoboot.ipk
 
