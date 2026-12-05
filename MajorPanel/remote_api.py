@@ -200,7 +200,7 @@ class PairingStore:
             cid = secrets.token_hex(8)
             secret = secrets.token_hex(32)
             now = int(time.time())
-            self.clients[cid] = {"name": (name or "Phone")[:40], "secret": secret, "created": now, "last": now}
+            self.clients[cid] = {"name": self.clean_name(name) or "Phone", "secret": secret, "created": now, "last": now}
         self.save()
         return cid, secret
 
@@ -219,6 +219,24 @@ class PairingStore:
                 changed = False
         if changed:
             self.save()
+
+    @staticmethod
+    def clean_name(name):
+        name = re.sub(r"[\x00-\x1f\x7f]", " ", str(name or "")).strip()
+        return re.sub(r"\s+", " ", name)[:40]
+
+    def rename(self, cid, name):
+        """The phone chooses the name shown in the panel's list of paired devices."""
+        name = self.clean_name(name)
+        if not name:
+            return None
+        with self.lock:
+            c = self.clients.get(cid)
+            if not c:
+                return None
+            c["name"] = name
+        self.save()
+        return name
 
     def revoke(self, cid):
         with self.lock:
@@ -520,6 +538,9 @@ class Api:
             return ok({"restarting": True})
         if method == "GET" and path == "/api/v1/clients":
             return ok({"clients": self.store.listing(), "me": cid})
+        if method == "POST" and path == "/api/v1/clients/rename":
+            new = self.store.rename(cid, data.get("name"))
+            return ok({"name": new}) if new else err("name required")
         if method == "POST" and path == "/api/v1/clients/revoke":
             target_id = data.get("id")
             if data.get("all") is True:
