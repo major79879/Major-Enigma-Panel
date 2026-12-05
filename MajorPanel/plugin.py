@@ -89,7 +89,7 @@ TITLE = "Major Enigma Panel"
 CREDIT = "By John Kamel"
 # تحديث البانل نفسه (إعادة التثبيت) - ملف installer.sh موجود في جذر المستودع (خارج مجلد MajorPanel)
 INSTALLER_URL = GITHUB_RAW + "/installer.sh"
-PLUGIN_VERSION = "4.5"                                        # رقم إصدار هذه النسخة (يظهر V12) - غيّره مع كل إصدار
+PLUGIN_VERSION = "4.6"                                        # رقم إصدار هذه النسخة (يظهر V12) - غيّره مع كل إصدار
 VERSION_URL = GITHUB_RAW + "/Version.txt"                    # ملف الإصدار على GitHub: يحوي رقماً فقط مثل 12
 PLUGIN_IMAGES_URL = GITHUB_RAW + "/MajorPanel/pluginImages.json"
 UPDATE_CMD = 'wget -q --no-check-certificate -O - "%s" | /bin/sh -s norestart' % INSTALLER_URL
@@ -5521,7 +5521,10 @@ def pair_skin():
         wid("p_codelbl", (860, 310, 840, 36), font=26, fg=c["muted"], valign="center", z=3),
         wid("p_code", (860, 346, 840, 120), font=104, fg=c["acc"], valign="center", z=3),
         wid("p_timer", (860, 470, 840, 40), font=28, fg=c["warn"], valign="center", z=3),
-        wid("p_list", (860, 540, 840, 260), font=26, fg=c["text"], valign="top", z=3),
+        wid("p_listlbl", (860, 515, 840, 34), font=24, fg=c["muted"], valign="center", z=3),
+        '<widget name="p_clients" %s backgroundColor="%s" backgroundColorSelected="%s" foregroundColor="%s" '
+        'foregroundColorSelected="#FFFFFF" scrollbarMode="showNever"%s transparent="0" zPosition="3"/>' % (
+            rect(860, 552, 840, 270), c["card"], c["card"], c["text"], notif_sel_attr(840, 54)),
     ]
     for name, x, w, col in (("key_red", 40, 440, c["red"]), ("key_green", 500, 440, c["green"]),
                             ("key_yellow", 960, 440, c["yellow"]), ("key_blue", 1420, 460, c["blue"])):
@@ -5550,14 +5553,19 @@ class PairScreen(Screen):
         self["p_codelbl"] = Label(u"أو أدخل الرمز يدوياً | or type the code")
         self["p_code"] = Label("")
         self["p_timer"] = Label("")
-        self["p_list"] = Label("")
+        self["p_listlbl"] = Label("")
+        self["p_clients"] = MenuList([], enableWrapAround=True, content=eListboxPythonMultiContent)
+        self["p_clients"].l.setFont(0, gFont("Regular", s(26)))
+        self["p_clients"].l.setItemHeight(s(54))
+        self._sig = None
         self["key_red"] = Label(u"إلغاء ربط الكل | Unpair all")
         self["key_green"] = Label(u"رمز جديد | New code")
-        self["key_yellow"] = Label(u"")
+        self["key_yellow"] = Label(u"إلغاء ربط المحدد | Unpair selected")
         self["key_blue"] = Label(u"إغلاق | Close")
         self["hint"] = Label(u"")
-        self["actions"] = ActionMap(["OkCancelActions", "ColorActions"],
+        self["actions"] = ActionMap(["OkCancelActions", "ColorActions", "DirectionActions"],
                                     {"green": self.newCode, "ok": self.newCode, "red": self.askRevoke,
+                                     "yellow": self.askRevokeOne, "up": self.up, "down": self.down,
                                      "blue": self.close, "cancel": self.close}, -1)
         self.timer = eTimer()
         try:
@@ -5616,7 +5624,8 @@ class PairScreen(Screen):
         self["p_dev"].setText(u"%s   (%s)" % (name, remote_api.get_mac()))
         self["p_addr"].setText(u"%s : %d" % (host, port))
         self["p_code"].setText(u"%s %s" % (code[:3], code[3:]))
-        self["hint"].setText(u"GREEN / OK : new code     RED : unpair all     EXIT : close")
+        self["hint"].setText(u"UP/DOWN : select a phone     YELLOW : unpair selected     RED : unpair all     "
+                             u"GREEN / OK : new code     EXIT : close")
         self.known = len(self.api.store.clients)
         self.tick()
 
@@ -5631,9 +5640,46 @@ class PairScreen(Screen):
         else:
             self["p_timer"].setText(u"انتهى الرمز - اضغط الأخضر | Code expired - press GREEN")
         self.known = len(paired)
-        lines = [u"%s   (%s)" % (c["name"], time.strftime("%Y-%m-%d %H:%M", time.localtime(c["last"]))) for c in paired[:6]]
-        self["p_list"].setText((u"الأجهزة المرتبطة | Paired devices:\n" + u"\n".join(lines)) if lines
-                               else u"لا توجد أجهزة مرتبطة | No paired devices")
+        self["p_listlbl"].setText(u"الأجهزة المرتبطة | Paired devices (%d)" % len(paired) if paired
+                                  else u"لا توجد أجهزة مرتبطة | No paired devices")
+        sig = tuple((c["id"], c["name"], c["last"]) for c in paired)
+        if sig != self._sig:                                    # لا نعيد بناء القائمة إن لم تتغير (يحفظ مكان المؤشر)
+            self._sig = sig
+            col = tc()
+            txt, mut = hexint(col["text"]), hexint(col["muted"])
+            rows = [[c["id"],
+                     MultiContentEntryText(pos=(s(14), s(4)), size=(s(540), s(46)), font=0,
+                                           flags=RT_HALIGN_LEFT | RT_VALIGN_CENTER, text=c["name"],
+                                           color=txt, color_sel=selfg()),
+                     MultiContentEntryText(pos=(s(560), s(4)), size=(s(266), s(46)), font=0,
+                                           flags=RT_HALIGN_RIGHT | RT_VALIGN_CENTER,
+                                           text=time.strftime("%Y-%m-%d %H:%M", time.localtime(c["last"])),
+                                           color=mut, color_sel=selsub())] for c in paired]
+            keep = self["p_clients"].getSelectionIndex()
+            self["p_clients"].setList(rows)
+            if rows:
+                self["p_clients"].moveToIndex(min(keep, len(rows) - 1))
+
+    def up(self):
+        self["p_clients"].up()
+
+    def down(self):
+        self["p_clients"].down()
+
+    def askRevokeOne(self):
+        cur = self["p_clients"].getCurrent()
+        if not cur:
+            return
+        self._one = cur[0]
+        name = next((c["name"] for c in self.api.store.listing() if c["id"] == cur[0]), "")
+        ask(self.session, self.revokeOne, u"إلغاء ربط %s؟\nUnpair %s?" % (name, name), default=False, warn=True)
+
+    def revokeOne(self, answer):
+        if answer:
+            self.api.store.revoke(self._one)
+            self._sig = None
+            self.known = len(self.api.store.clients)
+            self.tick()
 
     def askRevoke(self):
         if not self.api.store.clients:
