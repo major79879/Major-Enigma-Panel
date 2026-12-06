@@ -430,6 +430,9 @@ wget -O /tmp/enigma2-plugin-skins-novaler-s-fhd-green_4.0_all.ipk "https://githu
 ## === # LIIS 8 FHD Plus - John Kamel # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
 wget -O /tmp/enigma2-plugin-skins-liis8fhdplus_2.0_all.ipk "https://github.com/major79879/Major_Addons/raw/refs/heads/main/enigma2-plugin-skins-liis8fhdplus_2.0_all.ipk" && opkg install /tmp/enigma2-plugin-skins-liis8fhdplus_2.0_all.ipk
 
+## === # Full Night - Stein 17 # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
+wget -q --no-check-certificate "https://raw.githubusercontent.com/stein17/Skins-for-openATV/python3/install-fullnight.sh" -O - | /bin/sh -s fhd
+
 ## === # Metrix Poster - Mohamed Nasser # = # إضافات ومكونات وأشكال عرض حديثة للقنوات والأفلام لواجهة إسكين ماتريكس # === ##
 wget -O /tmp/metrix_skinparts.tar.gz 'https://raw.githubusercontent.com/popking159/skins/main/metrix_skinparts/metrix_skinparts_mnasr.tar.gz' && mkdir -p /tmp/metrix_skinparts && tar -xzf /tmp/metrix_skinparts.tar.gz -C /tmp/metrix_skinparts
 
