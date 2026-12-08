@@ -143,6 +143,9 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/levi-45/Add
 ## === # Tivi Mate Manager - Opes Boy # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
 wget -qO- https://raw.githubusercontent.com/opesboy/TiviMateManager/main/install.sh | sh
 
+## === # Addons Downloader - Arian Burg # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
+wget https://raw.githubusercontent.com/Arian7s/AddonsDownloader/main/installer.sh -O - | /bin/sh
+
 ## ============================== +++ Tools +++ ============================== ##
 
 ## === # Arabic Savior - Fairbird # = # تحسين دعم اللغة العربية وإصلاح مشاكل الخطوط والترجمة # === ##
@@ -298,7 +301,7 @@ wget -O /tmp/mytranslator.ipk "https://github.com/ismailelkhooly/Ismail-/release
 ## === # My Translator V1.82 - Ismail El Khouly # = # أداة لترجمة النصوص والصوت داخل القنوات # === ##
 wget --no-check-certificate -O /tmp/enigma2-plugin-extensions-mytranslator_1.82.ipk "https://github.com/ismailelkhooly/Ismail-/releases/download/v1.82/enigma2-plugin-extensions-mytranslator_1.82.ipk" && opkg install --force-reinstall /tmp/enigma2-plugin-extensions-mytranslator_1.82.ipk
 
-## === # Subextractor Lite - Arian 7S # = # أداة لاستخراج الترجمات المدمجة وإنشاء ملفات ترجمة مستقلة # === ##
+## === # Subextractor Lite - Arian Burg # = # أداة لاستخراج الترجمات المدمجة وإنشاء ملفات ترجمة مستقلة # === ##
 wget https://raw.githubusercontent.com/Arian7s/SubExtractorLite/main/installer.sh -O - | /bin/sh
 
 ## === # Channel Lingo - Saiedf # = #  أداة شامللة لتشغيل الترجمات المدمجة والترجمة الصوتية # === ##
@@ -423,6 +426,9 @@ wget -O /tmp/maxypli.ipk 'https://raw.githubusercontent.com/popking159/skins/mai
 
 ## === # Thamer 7 - Thamer Rahem # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
 wget -q --no-check-certificate https://raw.githubusercontent.com/thamerrahem7-cyber/THAMER7/main/installer.sh -O - | /bin/sh
+
+## === # Thamer Navy Blue - Thamer Rahem # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
+wget -q --no-check-certificate https://raw.githubusercontent.com/thamerrahem7-cyber/THAMER7/main/installer_ThamerNavyBlue.sh -O - | /bin/sh
 
 ## === # Novaler S FHD Green - Mohamed Nasser # = # إسكين بواجهة متقدمة تعرض بوسترات ومعلومات الأفلام بصورة جذابة # === ##
 wget -O /tmp/enigma2-plugin-skins-novaler-s-fhd-green_4.0_all.ipk "https://github.com/major79879/Major_Addons/raw/refs/heads/main/enigma2-plugin-skins-novaler-s-fhd-green_4.0_all.ipk" && opkg install /tmp/enigma2-plugin-skins-novaler-s-fhd-green_4.0_all.ipk
