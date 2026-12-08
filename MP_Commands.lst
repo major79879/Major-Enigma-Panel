@@ -205,6 +205,9 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/ciefp/Ciefp
 ## === # E2 Doctor - Oli Oli # = # أداة لاكتشاف واصلاح مشاكل صور الانيجما # === ##
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/OliOli2013/E2-Doctor-Plugin/main/installer.sh -O - | /bin/sh
 
+## === # E2 Doctor - Bahaa Elshaer # = # أداة إخفاء شعار القناة الأصلي أو استبداله بلوجو من اختيارك # === ##
+wget -q --no-check-certificate https://raw.githubusercontent.com/Bahaa-E2/CH.Logo.Changer/main/ChLogoChanger_By_Bahaa.sh -O - | bash
+
 ## === # Remote Channel Stream Converter - Ahmed Romeh # = # أداة تحويل باقات قنوات الجهاز لباقات استريم تعمل على جهاز اخر # === ##
 wget -q --no-check-certificate https://raw.githubusercontent.com/online4tech/online4Tech/main/downloads/enigma2-plugin-extensions-rcsc-settvbox4u_2.1.2_all.ipk -O /tmp/rcsc.ipk && opkg install /tmp/rcsc.ipk && init 4 && sleep 2 && init 3
 
@@ -260,6 +263,9 @@ wget -qO- "https://raw.githubusercontent.com/Saiedf/alternativesoftcammanager/ma
 
 ## === # Multi Cam Adder - Emil Nabil # = #  أداة لإضافة إشتراكات الشيرنج على الاوسكام والانكام من الريموت مباشرة # === ##
 wget https://dreambox4u.com/emilnabil237/emil/plugins/MultiCamAdder/MultiCamAdder.sh -O - | /bin/sh
+
+## === # Box Pirates Panel Cam Manager - Ahmed Romeh # = # أداة لإضافة و إدارة و تشغيل إشتراكات السوفتكام # === ##
+wget -q --no-check-certificate https://raw.githubusercontent.com/online4tech/online4Tech/main/downloads/install-boxpirates-cammanager.sh -O - | sh
 
 ## ============================== +++ Audio +++ ============================== ##
 
@@ -373,6 +379,10 @@ wget -q --no-check-certificate https://raw.githubusercontent.com/azroukarim/XPor
 
 ## === # Vavoo - Belfagor # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ## 
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor2005/vavoo/main/installer.sh -O - | /bin/sh
+
+## === # GT IPTV Player Pro - Victus 59 # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ## 
+wget https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk -O /tmp/gtiptvplayerpro.ipk && opkg install /tmp/gtiptvplayerpro.ipk
+
 
 ## === # X Streamity - Kiddac # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ## 
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh
