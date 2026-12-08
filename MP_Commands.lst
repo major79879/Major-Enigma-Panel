@@ -465,7 +465,7 @@ wget -qO- https://raw.githubusercontent.com/ramzus007/E2-Currency-Pro/main/insta
 ## === # Signal Meter - Ibrahem Hamdan # = # أداة متطورة تمكنك من ضبط إشارة الطبق عن بعد عن طريق ربط البلاجن بتطبيق أندرويد يتصل عن بعد # === #
 u=https://raw.githubusercontent.com/xximhxx/SatEnigmaFinder/main; f=$(mktemp) && wget -O "$f" "$u/install-signalmeter.sh" && sh "$f" "$u"
 
-## === # Foot On Sat - Ahmed Mohammed Abbas # = # أداة لإظهار نتائج وقنوات المباريات # === #
+## === # Simply Scores - Ahmed Mohammed Abbas # = # أداة لإظهار نتائج وقنوات المباريات # === #
 wget -q --no-check-certificate https://raw.githubusercontent.com/Ahmed-Mohammed-Abbas/SimplyScores/main/installer.sh -O - | /bin/sh
 
 ## === # Simply Cams - Ahmed Mohammed Abbas # = # أداة متطورة تمكنك من مشاهدة كاميرات منزلك على الرسيفر # === #
