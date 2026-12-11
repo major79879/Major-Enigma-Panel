@@ -169,6 +169,9 @@ wget https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/installer.s
 ## === # Sat Pulse Pro - Habeb # = # أداة إظهار الإشارة على القنوات # === ## 
 wget -O /tmp/satpulse-install.sh https://raw.githubusercontent.com/habeb-s/SatPulse-Pro/main/satpulse-install.sh && chmod +x /tmp/satpulse-install.sh && /bin/sh /tmp/satpulse-install.sh
 
+## === # Tivi Home - Opes Boy # = # أداة تحول واجهة الرسيفر لواجة مثل واجهة الاندرويد مع إضافات ومزايا اخرى كثيرة # === ## 
+wget -qO- https://raw.githubusercontent.com/opesboy/TiviHome/main/installer.sh | sh
+
 ## === # Toolk It - Ahmed Romeh # = # أداة لاخذ نسخة من اضافاتك وارجاعها عند الحاجة مع قارئ كراشات وحذف الاضافة المسببة للكراش # === ## 
 opkg install https://raw.githubusercontent.com/online4tech/claude-ipk/main/releases/toolkit/enigma2-plugin-extensions-online4techtoolkit_1.3.1_all.ipk
 
