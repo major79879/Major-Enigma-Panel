@@ -325,6 +325,9 @@ wget https://raw.githubusercontent.com/Arian7s/SubExtractorLite/main/installer.s
 ## === # Channel Lingo - Saiedf # = #  أداة شامللة لتشغيل الترجمات المدمجة والترجمة الصوتية # === ##
 wget -O /tmp/installer_ChannelLingo_auto.sh "https://raw.githubusercontent.com/Saiedf/ChannelLingo/main/Release/UNIVERSAL/installer_ChannelLingo_auto.sh" && sh /tmp/installer_ChannelLingo_auto.sh
 
+## === # Tarjimli - Thamer Rahem # = # أداة لترجمة النصوص والصوت داخل القنوات # === ##
+wget -q --no-check-certificate https://raw.githubusercontent.com/thamerrahem7-cyber/THAMER7/main/tarjimli/installer.sh -O - | /bin/sh
+
 ## =============================== +++ EPG +++ ============================== ##
 
 ## === # EPG Import - Saied Elfar # = # أداة إستيراد وتحديث بيانات دليل البرامج الإلكتروني من مصادر متعددة # === ##
