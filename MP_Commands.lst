@@ -211,6 +211,9 @@ wget -q --no-check-certificate https://raw.githubusercontent.com/Bahaa-E2/CH.Log
 ## === # Remote Channel Stream Converter - Ahmed Romeh # = # أداة تحويل باقات قنوات الجهاز لباقات استريم تعمل على جهاز اخر # === ##
 wget -q --no-check-certificate https://raw.githubusercontent.com/online4tech/online4Tech/main/downloads/enigma2-plugin-extensions-rcsc-settvbox4u_2.1.2_all.ipk -O /tmp/rcsc.ipk && opkg install /tmp/rcsc.ipk && init 4 && sleep 2 && init 3
 
+## === # Caster E2 - Abo Zezo # = # أداة تمكتك من ارسال فيديوهات من موبايلك وعرضها على الرسيفر # === ##
+wget -qO- https://raw.githubusercontent.com/abozezo2007/AboZezoCaster-E2-releases/main/installer.sh | sh
+
 ## ============================= +++ SoftCam +++ ============================ ##
 
 ## === # Update SoftCam Keys - John Kamel # = # تحديث ملف شفرات السوفتكام # === ##
