@@ -105,7 +105,7 @@ wget -O - -q https://feeds2.mynonpublic.com/devel-feed | bash
 wget https://raw.githubusercontent.com/AMAJamry/AJPanel/main/installer.sh -O - | /bin/sh
 
 ## === # E2 Store Panel - Robin John # = # لوحة أدوات وإضافات متطورة ومتكاملة للإنيجما مع امكانية الاتصال بتطبيق الموبايل وايضا بالكمبيوتر # === ##
-cd /tmp && wget --no-check-certificate -O Panel_2.0.1_all.ipk https://major309robin.github.io/E2-Store/Panel_2.0.1_all.ipk && opkg install --force-reinstall Panel_2.0.1_all.ipk
+wget -q --no-check-certificate https://raw.githubusercontent.com/Major309Robin/E2-Store/refs/heads/main/E2-Store.ipk -O /tmp/E2-store.ipk && opkg install --force-reinstall /tmp/E2-store.ipk && rm -f /tmp/E2-store.ipk && init 4 && sleep 2 && init 3
 
 ## === # Linuxsat panel - Belfagor # = # لوحة شاملة تجمع عشرات الأدوات والإضافات والخدمات # === ##
 wget -q "--no-check-certificate" https://raw.githubusercontent.com/Belfagor2005/LinuxsatPanel/main/installer.sh -O - | /bin/sh
