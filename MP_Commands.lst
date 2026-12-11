@@ -166,6 +166,9 @@ wget -O /tmp/cacheflush-pro.ipk "https://github.com/ismailelkhooly/Ismail-/raw/m
 ## === # Raed Quick Signal - Fairbird # = # أداة إظهار الإشارة على القنوات # === ## 
 wget https://raw.githubusercontent.com/fairbird/RaedQuickSignal/main/installer.sh -O - | /bin/sh
 
+## === # Sat Pulse Pro - Habeb # = # أداة إظهار الإشارة على القنوات # === ## 
+wget -O /tmp/satpulse-install.sh https://raw.githubusercontent.com/habeb-s/SatPulse-Pro/main/satpulse-install.sh && chmod +x /tmp/satpulse-install.sh && /bin/sh /tmp/satpulse-install.sh
+
 ## === # Toolk It - Ahmed Romeh # = # أداة لاخذ نسخة من اضافاتك وارجاعها عند الحاجة مع قارئ كراشات وحذف الاضافة المسببة للكراش # === ## 
 opkg install https://raw.githubusercontent.com/online4tech/claude-ipk/main/releases/toolkit/enigma2-plugin-extensions-online4techtoolkit_1.3.1_all.ipk
 
@@ -290,7 +293,10 @@ wget -qO - https://raw.githubusercontent.com/popking159/myhits/refs/heads/main/m
 ## === # Orange Audio - Mohamed Nasser # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
 wget -qO- https://raw.githubusercontent.com/popking159/OrangeAudio/main/installer.sh | sh
 
-## === # Audio Sync - Mizouh 1984 # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
+## === # IP Audio V8.11 - Mizouh # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
+opkg install https://github.com/popking159/ipaudio/releases/download/IPAudio/enigma2-plugin-extensions-ipaudio_8.11_all.ipk
+
+## === # Audio Sync - Mizouh # = # أداة تشغيل وإدارة خدمات الصوت والراديو عبر الإنترنت # === ##
 wget -q "--no-check-certificate" [https://raw.githubusercontent.com/mizouh1984/AudioSync/main/installer.sh](https://raw.githubusercontent.com/mizouh1984/AudioSync/main/installer.sh) -O - | /bin/sh
 
 ## ============================== +++ Subtitle +++ ============================ ##
@@ -385,7 +391,6 @@ wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/Belfagor200
 
 ## === # GT IPTV Player Pro - Victus 59 # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ## 
 wget https://github.com/VicTuS59/GT-IPTV-Player-Pro/releases/download/v1.9.9-r0/enigma2-plugin-extensions-gtiptvplayerpro_1.9.9-r0_all.ipk -O /tmp/gtiptvplayerpro.ipk && opkg install /tmp/gtiptvplayerpro.ipk
-
 
 ## === # X Streamity - Kiddac # = # أداة إضافة و تشغيل إشتراكات الأي بي تي في # === ## 
 wget -q \"--no-check-certificate\" https://raw.githubusercontent.com/kiddac/XStreamity/master/XStreamity/installer.sh -O - | /bin/sh
